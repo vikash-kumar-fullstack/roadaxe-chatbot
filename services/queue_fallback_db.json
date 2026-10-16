@@ -1,0 +1,8 @@
+{
+  "notificationQueue": [],
+  "googleSheetsQueue": [],
+  "whatsappQueue": [],
+  "logQueue": [],
+  "brokenQueue": [],
+  "messageQueue": []
+}

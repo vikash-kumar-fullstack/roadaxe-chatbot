@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 10px;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+    .row input {
+      flex: 1;
+    }
+    button {
+      background: #0052cc;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #003d99;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🏢 Company Admin Dashboard</h1>
+
+<div class="card">
+  <h3>Auto Replies</h3>
+  <label>Greeting Message</label>
+  <textarea id="greeting"></textarea>
+
+  <label>Fallback Message</label>
+  <textarea id="fallback"></textarea>
+</div>
+
+<div class="card">
+  <h3>Pricing & Services</h3>
+  <label>Pricing Text</label>
+  <textarea id="pricing"></textarea>
+
+  <label>Services (comma separated)</label>
+  <input id="services" />
+</div>
+<div class="card">
+  <h3>Media (Public URLs)</h3>
+
+  <label>Image URLs (comma separated)</label>
+  <textarea id="images"></textarea>
+
+  <label>Video URLs (comma separated)</label>
+  <textarea id="videos"></textarea>
+</div>
+
+<div class="card">
+  <h3>Follow-Up Timings (in hours)</h3>
+  <div class="row">
+    <input id="firstFollow" placeholder="1st Follow-up (e.g. 2)" />
+    <input id="secondFollow" placeholder="2nd Follow-up (e.g. 24)" />
+    <input id="thirdFollow" placeholder="3rd Follow-up (e.g. 72)" />
+  </div>
+</div>
+
+<div class="card">
+  <h3>Business Info</h3>
+  <label>Working Hours</label>
+  <input id="hours" />
+
+  <label>Location</label>
+  <input id="location" />
+</div>
+
+<div class="card">
+  <h3>AI Control</h3>
+  <label>
+    <input type="checkbox" id="aiEnabled" /> Enable Gemini AI
+  </label>
+</div>
+
+<button onclick="save()">💾 Save Settings</button>
+
+<script>
+async function load() {
+  const res = await fetch("/admin/settings");
+  const d = await res.json();
+
+  greeting.value = d.autoReplies.greeting;
+  fallback.value = d.autoReplies.fallback;
+  pricing.value = d.pricingText;
+  services.value = d.services.join(", ");
+  hours.value = d.workingHours;
+  location.value = d.location;
+images.value = d.media.images.join(", ");
+videos.value = d.media.videos.join(", ");
+
+  firstFollow.value = d.followUpTimings.first;
+  secondFollow.value = d.followUpTimings.second;
+  thirdFollow.value = d.followUpTimings.third;
+
+  aiEnabled.checked = d.ai.enabled;
+}
+
+async function save() {
+  await fetch("/admin/settings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      pricingText: pricing.value,
+      services: services.value.split(",").map(s => s.trim()),
+      workingHours: hours.value,
+      location: location.value,
+      autoReplies: {
+        greeting: greeting.value,
+        fallback: fallback.value
+      },
+      media: {
+  images: images.value.split(",").map(i => i.trim()),
+  videos: videos.value.split(",").map(v => v.trim())
+    },
+
+      followUpTimings: {
+        first: Number(firstFollow.value),
+        second: Number(secondFollow.value),
+        third: Number(thirdFollow.value)
+      },
+      ai: {
+        enabled: aiEnabled.checked
+      }
+    })
+  });
+
+  alert("✅ Settings updated successfully");
+}
+
+load();
+</script>
+
+</body>
+</html>

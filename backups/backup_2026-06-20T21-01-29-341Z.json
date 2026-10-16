@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "timestamp": "2026-06-20T21:01:29.338Z",
+    "version": "1.0.0"
+  },
+  "collections": {
+    "leads": [
+      {
+        "_id": "6a36ff19e00c4d9722911d0c",
+        "name": "Test User 1",
+        "phone": "919999900001",
+        "status": "NEW",
+        "conversationState": "ACTIVE",
+        "isPaused": false,
+        "templateSent": false,
+        "followupCount": 0,
+        "lastDeliveryStatus": null,
+        "source": "IndiaMART",
+        "lastMessageAt": "2026-06-20T20:59:05.272Z",
+        "createdAt": "2026-06-20T20:59:05.274Z",
+        "updatedAt": "2026-06-20T20:59:05.274Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a36ff19e00c4d9722911d0f",
+        "name": "IndiaMART User",
+        "phone": "919999912345",
+        "status": "NEW",
+        "conversationState": "ACTIVE",
+        "isPaused": false,
+        "templateSent": true,
+        "lastMessageAt": "2026-06-20T20:59:05.602Z",
+        "followupCount": 0,
+        "lastDeliveryStatus": null,
+        "source": "IndiaMART",
+        "createdAt": "2026-06-20T20:59:05.604Z",
+        "updatedAt": "2026-06-20T20:59:05.604Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a36ff1ae00c4d9722911d10",
+        "name": "WA User",
+        "phone": "919999900003",
+        "status": "RESPONDED",
+        "conversationState": "ACTIVE",
+        "isPaused": false,
+        "templateSent": false,
+        "followupCount": 0,
+        "lastDeliveryStatus": null,
+        "source": "WhatsApp",
+        "lastMessageAt": "2026-06-20T20:59:06.448Z",
+        "createdAt": "2026-06-20T20:59:06.448Z",
+        "updatedAt": "2026-06-20T20:59:06.448Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a36ff1de00c4d9722911d11",
+        "name": "Router User",
+        "phone": "919999900088",
+        "status": "RESPONDED",
+        "conversationState": "ACTIVE",
+        "isPaused": false,
+        "templateSent": false,
+        "followupCount": 0,
+        "lastDeliveryStatus": null,
+        "source": "WhatsApp",
+        "lastMessageAt": "2026-06-20T20:59:10.321Z",
+        "createdAt": "2026-06-20T20:59:09.118Z",
+        "updatedAt": "2026-06-20T20:59:10.323Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a36ff1ee00c4d9722911d12",
+        "name": "Timeout User",
+        "phone": "919999900099",
+        "status": "RESPONDED",
+        "conversationState": "TIMED_OUT",
+        "isPaused": false,
+        "templateSent": false,
+        "lastMessageAt": "2026-06-20T20:59:18.239Z",
+        "followupCount": 2,
+        "lastDeliveryStatus": "DELIVERED",
+        "source": "IndiaMART",
+        "createdAt": "2026-06-20T20:59:10.418Z",
+        "updatedAt": "2026-06-20T20:59:18.867Z",
+        "__v": 0
+      }
+    ],
+    "settings": [
+      {
+        "_id": "6a36ff18e00c4d9722911d0b",
+        "company": {
+          "name": "Indoor Axe Metal Pvt. Ltd."
+        },
+        "services": [
+          "Fire Rated Doors",
+          "Scientific Doors"
+        ],
+        "media": {
+          "images": [],
+          "videos": []
+        },
+        "ai": {
+          "enabled": true,
+          "provider": "gemini"
+        },
+        "followUpTimings": {
+          "first": 0.1,
+          "second": 0.2,
+          "third": 0.5
+        },
+        "createdAt": "2026-06-20T20:59:04.939Z",
+        "updatedAt": "2026-06-20T20:59:04.939Z",
+        "__v": 0
+      }
+    ],
+    "products": []
+  }
+}
